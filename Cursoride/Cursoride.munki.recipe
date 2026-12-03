@@ -27,9 +27,9 @@
         <string>Development</string>
       </array>
       <key>description</key>
-      <string>Cursor IDE is an AI-powered code editor for macOS (universal build). Supports Apple Silicon (M-series) Macs only.</string>
+      <string>Grok Build (formerly Cursor IDE) is an AI-powered code editor. Cursor was renamed Grok Build in November 2026: it is the same app, and existing Cursor installs are updated in place. On your Mac it still appears as Cursor in the Applications folder. Supports Apple Silicon (M-series) Macs only.</string>
       <key>display_name</key>
-      <string>Cursor IDE</string>
+      <string>Grok Build (formerly Cursor)</string>
       <key>name</key>
       <string>Cursor</string>
       <key>unattended_install</key>
