@@ -50,6 +50,20 @@
         <dict>
           <key>version</key>
           <string>%version%</string>
+          <!-- The DMG's app is now "Grok Build.app"; keep installing it as Cursor.app so Macs
+               that already have /Applications/Cursor.app are updated in place (as the app's
+               own updater does) instead of getting a second copy. -->
+          <key>items_to_copy</key>
+          <array>
+            <dict>
+              <key>source_item</key>
+              <string>%app_name%</string>
+              <key>destination_path</key>
+              <string>/Applications</string>
+              <key>destination_item</key>
+              <string>Cursor.app</string>
+            </dict>
+          </array>
           <key>installs</key>
           <array>
             <dict>

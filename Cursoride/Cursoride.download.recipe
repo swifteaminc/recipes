@@ -30,7 +30,7 @@
         <key>url</key>
         <string>%DOWNLOAD_API_URL%</string>
         <key>re_pattern</key>
-        <string>"downloadUrl"\s*:\s*"(https://downloads\.cursor\.com/[^"]+/darwin/universal/Cursor-darwin-universal\.dmg)"</string>
+        <string>"downloadUrl"\s*:\s*"(https://downloads\.cursor\.com/[^"]+/darwin/universal/[A-Za-z0-9._-]+-darwin-universal\.dmg)"</string>
         <key>result_output_var_name</key>
         <string>url</string>
       </dict>
@@ -64,28 +64,31 @@
       <string>EndOfCheckPhase</string>
     </dict>
 
+    <!-- Find the app in the DMG: since 2026-12 (Cursor renamed to Grok Build by SpaceX) the
+         DMG holds "Grok Build.app"; before it was "Cursor.app". Bundle ID, signer and the
+         app's own name (CFBundleName "Cursor") are unchanged. -->
+    <dict>
+      <key>Processor</key>
+      <string>AppDmgVersioner</string>
+      <key>Arguments</key>
+      <dict>
+        <key>dmg_path</key>
+        <string>%pathname%</string>
+      </dict>
+    </dict>
+
+    <!-- Still pinned to Cursor's team VDXQ22DGB9. The app's designated requirement now also
+         allows team DCNK4UB866; if builds move to it this check fails, so review before
+         widening it. -->
     <dict>
       <key>Processor</key>
       <string>CodeSignatureVerifier</string>
       <key>Arguments</key>
       <dict>
         <key>input_path</key>
-        <string>%pathname%/Cursor.app</string>
+        <string>%pathname%/%app_name%</string>
         <key>requirement</key>
         <string>identifier "com.todesktop.230313mzl4w4u92" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "VDXQ22DGB9"</string>
-      </dict>
-    </dict>
-
-    <!-- Read app version from the mounted DMG -->
-    <dict>
-      <key>Processor</key>
-      <string>Versioner</string>
-      <key>Arguments</key>
-      <dict>
-        <key>input_plist_path</key>
-        <string>%pathname%/Cursor.app/Contents/Info.plist</string>
-        <key>plist_version_key</key>
-        <string>CFBundleShortVersionString</string>
       </dict>
     </dict>
 
